@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Henry Vilas Zoo | Chad Lanoway</title>
+    <link rel="stylesheet" href="css/portfolio.css">
+    <link rel="stylesheet" href="css/zoo.css">
+    <script defer src="lib/portfolio.js"></script>
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="index.html"><span>✧</span> CHAD LANOWAY</a>
+        <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+        <nav id="nav">
+            <a href="index.html#work">Work</a>
+            <a href="about.html">About</a>
+            <a href="resume.html">Résumé</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+    <main>
+        <article class="detail zoo-detail">
+            <a href="index.html#work">← Selected work</a>
+            <p class="eyebrow">Mobile GIS / Custom cartography / Routing</p>
+            <h1>Henry Vilas Zoo</h1>
+            <p class="zoo-subtitle">An interactive visitor map combining custom vector cartography, location-aware navigation and geotagged photography.</p>
+            <p class="tech">ArcGIS Pro · MapLibre GL JS · TileServer GL · OpenRouteService · AWS</p>
+            <div class="zoo-links">
+                <a class="cta" href="https://chadlanoway.github.io/Henry-Vilas-Zoo-App/" target="_blank" rel="noopener">Launch application ↗</a>
+                <a class="zoo-secondary" href="https://github.com/chadlanoway/Henry-Vilas-Zoo-App" target="_blank" rel="noopener">View source on GitHub ↗</a>
+            </div>
+            <figure class="zoo-hero">
+                <img src="assets/zoo/custom-basemap.webp" alt="Detailed custom zoo basemap showing extruded buildings, labeled animal enclosures, paths, landscaping and animal search controls" width="1912" height="1020">
+                <figcaption>Custom zoo cartography with 3D buildings, exhibit labels, amenity symbols and the visitor interface.</figcaption>
+            </figure>
+
+            <section class="zoo-section">
+                <p class="eyebrow">01 / Project overview</p>
+                <h2>A map designed around the visitor experience</h2>
+                <p>I developed a mobile-friendly web GIS application for exploring Henry Vilas Zoo in Madison, Wisconsin. The application combines a detailed, purpose-built zoo basemap with animal and amenity finders, routing from the visitor's current location, and a system for uploading and viewing geotagged photographs.</p>
+                <p>The project brings together cartographic design, spatial data preparation, vector tile publishing, frontend development and cloud-based APIs in a single application.</p>
+            </section>
+
+            <section class="zoo-section">
+                <p class="eyebrow">02 / Cartography and data preparation</p>
+                <h2>Building a custom vector basemap</h2>
+                <p>I digitized the zoo's spatial features in ArcGIS Pro, including animal enclosures, buildings, pathways, water, greenspace, parking and amenity locations. The data was exported as GeoJSON and processed with Tippecanoe to create a vector MBTiles tileset, served through TileServer GL on AWS App Runner.</p>
+                <div class="zoo-flow">
+                    <div>
+                        <span>01 / Data</span>
+                        <strong>ArcGIS Pro</strong>
+                        <small>Digitize and organize spatial features</small>
+                    </div>
+                    <div>
+                        <span>02 / Export</span>
+                        <strong>GeoJSON</strong>
+                        <small>Prepare vector layers</small>
+                    </div>
+                    <div>
+                        <span>03 / Tile generation</span>
+                        <strong>Tippecanoe</strong>
+                        <small>Build vector MBTiles</small>
+                    </div>
+                    <div>
+                        <span>04 / Publish</span>
+                        <strong>TileServer GL</strong>
+                        <small>Serve tiles to MapLibre GL JS</small>
+                    </div>
+                </div>
+                <p>The frontend applies custom styles to the vector layers, including extruded buildings, enclosure labels, patterned vegetation, amenity icons and distinct pathway types. Switchable raster basemaps provide geographic context outside the custom zoo boundary.</p>
+            </section>
+
+            <section class="zoo-section">
+                <p class="eyebrow">03 / Location-aware navigation</p>
+                <h2>Combining driving and walking directions</h2>
+                <p>The routing system uses the visitor's current location and the zoo boundary to decide how to reach a destination. Inside the zoo, it generates a direct walking route. Outside the boundary, it selects the parking location nearest the destination and combines driving and walking routes using OpenRouteService through an AWS Lambda API.</p>
+                <div class="zoo-flow zoo-route-grid">
+                    <div>
+                        <span>01 / Outside zoo</span>
+                        <strong>Visitor location</strong>
+                        <small>Determine the starting point</small>
+                    </div>
+                    <div>
+                        <span>02 / Driving</span>
+                        <strong>Nearest parking</strong>
+                        <small>Solid route segment</small>
+                    </div>
+                    <div>
+                        <span>03 / Walking</span>
+                        <strong>Destination</strong>
+                        <small>Dashed route segment</small>
+                    </div>
+                </div>
+                <p>Driving and walking segments share a color but use different line styles. The map automatically orients toward the destination to support navigation.</p>
+                <figure>
+                    <img src="assets/zoo/visitor-routing.webp" alt="Zoo overview showing a combined solid driving route and dashed walking route to a destination marker" width="1917" height="1042" loading="lazy">
+                    <figcaption>Multistage navigation with a driving segment outside the zoo and a walking segment inside the zoo boundary.</figcaption>
+                </figure>
+            </section>
+
+            <section class="zoo-section">
+                <p class="eyebrow">04 / Interactive features</p>
+                <h2>Finding exhibits, amenities and visitor photos</h2>
+                <div class="zoo-grid">
+                    <div>
+                        <h3>Animal finder</h3>
+                        <p>Select an animal from the dropdown to zoom to its corresponding exhibit or enclosure.</p>
+                    </div>
+                    <div>
+                        <h3>Amenity finder</h3>
+                        <p>Find the nearest restroom, food location, gift shop or other selected amenity and generate a route to it. GeoJSON features can belong to multiple amenity categories.</p>
+                    </div>
+                    <div>
+                        <h3>Geotagged photography</h3>
+                        <p>Upload photographs using embedded EXIF GPS coordinates when available, with device geolocation as a fallback. Photo points appear on the map with image popups.</p>
+                    </div>
+                    <div>
+                        <h3>Responsive map controls</h3>
+                        <p>A collapsible, tabbed information panel and map controls support mobile and desktop use, including layer visibility, basemap switching and map navigation.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="zoo-section">
+                <p class="eyebrow">05 / Cloud architecture</p>
+                <h2>Independent services for tiles, routing and photos</h2>
+                <p>A lightweight static frontend is hosted on GitHub Pages. Hosted vector tiles, routing requests and photo operations are handled by separate cloud services.</p>
+                <div class="zoo-grid">
+                    <div>
+                        <h3>Vector tiles</h3>
+                        <p>MapLibre GL JS → TileServer GL → AWS App Runner-hosted vector tileset.</p>
+                    </div>
+                    <div>
+                        <h3>Routing</h3>
+                        <p>Browser → API Gateway → Lambda → OpenRouteService → route GeoJSON.</p>
+                    </div>
+                    <div>
+                        <h3>Photo uploads</h3>
+                        <p>API Gateway and Lambda generate a presigned S3 URL, allowing the browser to upload images directly to S3.</p>
+                    </div>
+                    <div>
+                        <h3>Photo metadata</h3>
+                        <p>Lambda stores and retrieves image metadata in DynamoDB. The frontend converts the returned records into map features.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="zoo-section">
+                <p class="eyebrow">06 / Technology stack</p>
+                <h2>Tools and technologies</h2>
+                <dl class="zoo-stack">
+                    <div>
+                        <dt>GIS and cartography</dt>
+                        <dd>ArcGIS Pro, GeoJSON, Tippecanoe, MBTiles</dd>
+                    </div>
+                    <div>
+                        <dt>Frontend</dt>
+                        <dd>HTML, CSS, vanilla JavaScript modules, MapLibre GL JS, browser Geolocation API, EXIF GPS metadata</dd>
+                    </div>
+                    <div>
+                        <dt>Vector tile hosting</dt>
+                        <dd>TileServer GL, Docker, AWS App Runner</dd>
+                    </div>
+                    <div>
+                        <dt>Routing</dt>
+                        <dd>OpenRouteService, Amazon API Gateway, AWS Lambda</dd>
+                    </div>
+                    <div>
+                        <dt>Photo services</dt>
+                        <dd>Amazon S3, presigned upload URLs, DynamoDB, AWS Lambda, API Gateway</dd>
+                    </div>
+                    <div>
+                        <dt>Web hosting</dt>
+                        <dd>GitHub Pages</dd>
+                    </div>
+                </dl>
+            </section>
+        </article>
+    </main>
+    <footer>
+        Chad Lanoway · GIS / Cartography / Development
+        <a href="contact.html">Get in touch ↗</a>
+    </footer>
+</body>
+</html>

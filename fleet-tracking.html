@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Offshore Fleet Tracking | Chad Lanoway</title>
+    <link rel="stylesheet" href="css/portfolio.css">
+    <link rel="stylesheet" href="css/fleet-tracking.css">
+    <script defer src="lib/portfolio.js"></script>
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="index.html"><span>✧</span> CHAD LANOWAY</a>
+        <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+        <nav id="nav">
+            <a href="index.html#work">Work</a>
+            <a href="about.html">About</a>
+            <a href="resume.html">Résumé</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+    <main>
+        <section class="detail fleet-detail">
+            <a class="fleet-back" href="index.html#work">← Selected work</a>
+            <p class="eyebrow">Marine GIS / Full-stack development</p>
+            <h1>Offshore Fleet Tracking</h1>
+            <p class="fleet-subtitle">A tracking, telemetry and communications platform for 59° North Sailing.</p>
+            <p class="tech">Mapbox GL JS · deck.gl · ASP.NET / C# · AWS · Viam · NMEA 2000</p>
+            <a class="cta" href="https://chadlanoway.com/pages/v4.aspx" target="_blank" rel="noopener">Launch live fleet tracker ↗</a>
+            <div class="fleet-meta">
+                <div><span>Client</span><a href="https://59-north.com/about-59-north" target="_blank" rel="noopener">59° North Sailing ↗</a></div>
+                <div><span>Scope</span><strong>5 vessels supported</strong></div>
+                <div><span>Role</span><strong>GIS &amp; full-stack development</strong></div>
+            </div>
+            <figure class="fleet-hero-image">
+                <img src="assets/fleet-tracking/live-tracking.webp" alt="FALKEN on an interactive globe with a position, speed, weather and passage information popup" width="1912" height="967">
+                <figcaption>Live vessel tracking with position, course, weather and passage information.</figcaption>
+            </figure>
+            <section class="fleet-section">
+                <p class="eyebrow">01 / Project overview</p>
+                <h2>Connecting crews at sea with people ashore</h2>
+                <p>59° North Sailing operates offshore sailing expeditions around the world. I developed and maintained a custom tracking and communications platform to support five vessels over the life of the project. The system brings together satellite tracking, onboard instrument data, crew updates and marine weather in a single interactive mapping application.</p>
+                <p>A central challenge was accommodating different tracking devices and intermittent offshore connectivity while maintaining consistent vessel histories and a useful public-facing map.</p>
+                <figure class="fleet-wide-image">
+                    <img src="assets/fleet-tracking/north-sea.webp" alt="ISBJØRN and planned passages across the North Sea and North Atlantic" width="1912" height="1007" loading="lazy">
+                    <figcaption>Vessel-specific map layers and passage routes around Scotland, the Faroe Islands and Norway.</figcaption>
+                </figure>
+            </section>
+            <section class="fleet-section">
+                <p class="eyebrow">02 / Tracking and communications</p>
+                <h2>Multiple sources, one platform</h2>
+                <div class="fleet-features">
+                    <div>
+                        <h3>Satellite tracking</h3>
+                        <p>Supported YB Tracking (Yellowbrick), Garmin inReach and Iridium GO, bringing different sources of position reports into the fleet tracking workflow.</p>
+                    </div>
+                    <div>
+                        <h3>Custom crew application</h3>
+                        <p>Enabled crew members to submit their own position pings, messages and photos, connecting reports from offshore with the public map.</p>
+                    </div>
+                    <div>
+                        <h3>Passage administration</h3>
+                        <p>Built tools for starting and ending passages, selecting tracking sources and managing vessel status and passage histories.</p>
+                    </div>
+                    <div>
+                        <h3>Interactive marine weather</h3>
+                        <p>Combined vessel positions with wind, wave and atmospheric pressure visualization to provide geographic context for offshore passages.</p>
+                    </div>
+                </div>
+                <div class="fleet-gallery">
+                    <figure>
+                        <img src="assets/fleet-tracking/crew-logs.webp" alt="FALKEN track near Ensenada with crew log entries in a side panel" width="1907" height="992" loading="lazy">
+                        <figcaption><strong>Passage logs.</strong> Crew messages are linked to locations along the route, with comments and reactions.</figcaption>
+                    </figure>
+                    <figure>
+                        <img src="assets/fleet-tracking/geolocated-photos.webp" alt="ISBJØRN track near Bergen with an offshore crew photograph displayed on the map" width="1907" height="1001" loading="lazy">
+                        <figcaption><strong>Geolocated photos.</strong> Visitors can explore photos and reports in their geographic context.</figcaption>
+                    </figure>
+                </div>
+            </section>
+            <section class="fleet-section">
+                <p class="eyebrow">03 / Onboard telemetry</p>
+                <h2>Viam Runner and NMEA 2000 integration</h2>
+                <p>A major component of the project was integrating onboard instrument data through Viam and NjordLINK. The Viam Runner module used decoded NMEA 2000 parameter group numbers (PGNs) to access navigation data from the boat's instrument network.</p>
+                <p>The tracking workflow used position, GNSS, course over ground and speed over ground reports. The onboard data interface also exposed other instrument readings, including heading, depth, rudder angle and tank levels. Tracker selection in the administration dashboard controlled when Viam polling was enabled.</p>
+                <div class="fleet-flow" aria-label="Simplified data flow">
+                    <div><strong>Onboard instruments</strong><span>NMEA 2000 / NjordLINK</span></div>
+                    <span class="fleet-arrow" aria-hidden="true">→</span>
+                    <div><strong>Viam Runner</strong><span>Decoded navigation PGNs</span></div>
+                    <span class="fleet-arrow" aria-hidden="true">→</span>
+                    <div><strong>Tracking backend</strong><span>Vessel and passage records</span></div>
+                    <span class="fleet-arrow" aria-hidden="true">→</span>
+                    <div><strong>Interactive map</strong><span>Position and track updates</span></div>
+                </div>
+            </section>
+            <section class="fleet-section">
+                <p class="eyebrow">04 / Spatial visualization</p>
+                <h2>From position reports to passage histories</h2>
+                <p>The application organizes timestamped position reports into vessel-specific passage tracks. Visitors can explore live, upcoming and historical passages, view sailing statistics, inspect noon reports and download GPX files with tracks and message waypoints.</p>
+                <figure class="fleet-wide-image">
+                    <img src="assets/fleet-tracking/passage-statistics.webp" alt="FALKEN Hawaii to Alaska passage with distance, sailing time, speed and GPX download controls" width="1917" height="971" loading="lazy">
+                    <figcaption>Historical passage analysis with distance sailed, time at sea, average and top speeds, noon reports and GPX export.</figcaption>
+                </figure>
+            </section>
+            <section class="fleet-section">
+                <p class="eyebrow">05 / Technical architecture</p>
+                <h2>Technology stack</h2>
+                <dl class="fleet-stack">
+                    <div><dt>Mapping &amp; visualization</dt><dd>Mapbox GL JS, deck.gl, JavaScript, HTML, CSS</dd></div>
+                    <div><dt>Application backend</dt><dd>ASP.NET Web Forms, C#, IIS</dd></div>
+                    <div><dt>Cloud infrastructure</dt><dd>AWS Lightsail, DynamoDB</dd></div>
+                    <div><dt>Tracking &amp; communications</dt><dd>YB Tracking, Garmin inReach, Iridium GO, custom crew application</dd></div>
+                    <div><dt>Onboard integration</dt><dd>Viam Runner, NjordLINK, NMEA 2000 PGNs</dd></div>
+                    <div><dt>Geospatial data</dt><dd>GPS position reports, vessel track geometries, GPX tracks and waypoints, marine weather data</dd></div>
+                </dl>
+                <p>The backend maintains vessel status and passage records in DynamoDB. Tracking-source selection, position ingestion and historical retrieval feed a common mapping interface, allowing the platform to accommodate changes in tracking hardware over time.</p>
+            </section>
+            <section class="fleet-section">
+                <p class="eyebrow">06 / Project resources</p>
+                <h2>About the client</h2>
+                <a class="cta" href="https://59-north.com/about-59-north" target="_blank" rel="noopener">Visit 59° North Sailing ↗</a>
+            </section>
+        </section>
+    </main>
+    <footer>
+        Chad Lanoway · GIS / Cartography / Development
+        <a href="contact.html">Get in touch ↗</a>
+    </footer>
+</body>
+</html>

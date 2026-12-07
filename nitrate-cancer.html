@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Interactive Spatial Analysis &amp; Regression | Chad Lanoway</title>
+    <link rel="stylesheet" href="css/portfolio.css">
+    <link rel="stylesheet" href="css/nitrate-cancer.css">
+    <script defer src="lib/portfolio.js"></script>
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="index.html"><span>✧</span> CHAD LANOWAY</a>
+        <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+        <nav id="nav">
+            <a href="index.html#work">Work</a>
+            <a href="about.html">About</a>
+            <a href="resume.html">Résumé</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+    <main>
+        <section class="detail analysis-detail">
+            <a href="index.html#work">← Selected work</a>
+            <p class="eyebrow">Spatial modeling / Statistical analysis</p>
+            <h1>Interactive Spatial Analysis &amp; Regression</h1>
+            <p class="analysis-subtitle">Modeling groundwater nitrate exposure and its association with cancer incidence across Wisconsin.</p>
+            <p class="tech">Python · Flask · MapLibre GL JS · IDW · OLS · AWS</p>
+            <div class="analysis-links">
+                <a class="cta" href="https://chadlanoway.github.io/nitrate-cancer-spatial-analysis/" target="_blank" rel="noopener">Launch application ↗</a>
+                <a class="analysis-secondary" href="https://github.com/chadlanoway/nitrate-cancer-spatial-analysis" target="_blank" rel="noopener">View source on GitHub ↗</a>
+            </div>
+            <p class="analysis-course">UW–Madison · GEOG 777 · Graduate GIS project</p>
+            <figure class="analysis-hero">
+                <img src="assets/nitrate-cancer/nitrate-interpolation.webp" alt="Wisconsin nitrate interpolation surface and regression controls at k equals 2" width="1431" height="1006">
+                <figcaption>Interactive nitrate surface, census tract boundaries, adjustable distance decay and regression results.</figcaption>
+            </figure>
+            <section class="analysis-section">
+                <p class="eyebrow">01 / Project overview</p>
+                <h2>Bringing spatial modeling into the browser</h2>
+                <p>I developed an interactive web GIS application to investigate the relationship between private-well nitrate concentrations and census tract-level cancer incidence rates in Wisconsin. Rather than presenting a fixed analysis, the application allows users to change the interpolation distance decay exponent and run the analysis on demand through a Python backend.</p>
+                <p>The workflow combines 1,866 well sample locations with 1,401 census tract polygons, using Wisconsin Transverse Mercator (EPSG:3071) for distance-based analysis in meters.</p>
+            </section>
+            <section class="analysis-section">
+                <p class="eyebrow">02 / Spatial workflow</p>
+                <h2>From point samples to regression results</h2>
+                <div class="analysis-flow">
+                    <div><span>01</span><strong>Well samples</strong><small>Point measurements</small></div>
+                    <div><span>02</span><strong>IDW interpolation</strong><small>Continuous nitrate raster</small></div>
+                    <div><span>03</span><strong>Zonal mean</strong><small>Mean nitrate per tract</small></div>
+                    <div><span>04</span><strong>OLS regression</strong><small>Predictions and residuals</small></div>
+                </div>
+                <div class="analysis-grid">
+                    <div>
+                        <h3>Inverse distance weighting</h3>
+                        <p>Estimates a continuous nitrate surface from scattered well measurements using a 500 m grid and the 32 nearest wells per cell. A higher distance decay exponent gives nearby measurements more influence; a lower exponent produces a smoother surface.</p>
+                    </div>
+                    <div>
+                        <h3>Zonal statistics</h3>
+                        <p>Aggregates interpolated nitrate estimates to census tract means, connecting the point-based environmental measurements with polygon-based cancer incidence data.</p>
+                    </div>
+                    <div>
+                        <h3>Ordinary least squares</h3>
+                        <p>Fits a linear model of cancer incidence rate as a function of mean nitrate concentration. Predicted values and residuals are added to the census tract GeoJSON for interactive visualization.</p>
+                    </div>
+                    <div>
+                        <h3>Interactive visualization and export</h3>
+                        <p>Provides toggleable cancer, nitrate and residual layers, hover tooltips, a canvas-rendered scatter plot with a fitted regression line, and a downloadable analysis report.</p>
+                    </div>
+                </div>
+            </section>
+            <section class="analysis-section">
+                <p class="eyebrow">03 / Results and interpretation</p>
+                <h2>Exploring association and model fit</h2>
+                <p>For a representative run with k = 2, 500 m cells and 32 nearest wells, the model produces the following results. Of the 1,401 tracts, 1,395 had usable raster cells and were included in the regression.</p>
+                <div class="analysis-metrics">
+                    <div><span>Slope</span><strong>0.006103</strong></div>
+                    <div><span>p-value</span><strong>6.48 × 10<sup>−8</sup></strong></div>
+                    <div><span>R²</span><strong>0.0208</strong></div>
+                    <div><span>Tracts analyzed</span><strong>1,395</strong></div>
+                </div>
+                <p>The model estimates a positive association, with a small nominal p-value under the OLS assumptions. However, mean nitrate explains only about 2.08% of the variation in tract cancer incidence rates. These aggregate observational results do not establish causation or individual exposure risk. Potential confounding, spatial autocorrelation and uncertainty in the interpolated exposure surface limit interpretation.</p>
+                <figure>
+                    <img src="assets/nitrate-cancer/regression-residuals.webp" alt="Wisconsin census tract residual map with application methodology information panel" width="1911" height="1021" loading="lazy">
+                    <figcaption>Regression residuals (observed minus predicted cancer rate) help identify areas where the model underpredicts or overpredicts observed rates.</figcaption>
+                </figure>
+                <p>I also reproduced the IDW, zonal statistics and OLS workflow in ArcGIS Pro as a cross-check on the custom Python implementation, obtaining a comparable regression fit.</p>
+            </section>
+            <section class="analysis-section">
+                <p class="eyebrow">04 / Full-stack architecture</p>
+                <h2>Server-side GIS processing</h2>
+                <p>The frontend sends analysis parameters to a Flask API hosted on AWS App Runner. The backend performs interpolation, aggregation and regression, returning raster imagery, GeoJSON and statistical results. S3-backed caching allows previously generated artifacts to be reused.</p>
+                <div class="analysis-flow">
+                    <div><span>01</span><strong>Web interface</strong><small>Vite / MapLibre GL JS</small></div>
+                    <div><span>02</span><strong>Flask API</strong><small>Docker / AWS App Runner</small></div>
+                    <div><span>03</span><strong>Spatial processing</strong><small>Python GIS libraries</small></div>
+                    <div><span>04</span><strong>Results / cache</strong><small>S3 / map and report</small></div>
+                </div>
+                <dl class="analysis-stack">
+                    <div><dt>Frontend</dt><dd>MapLibre GL JS, Vite, vanilla JavaScript, HTML Canvas</dd></div>
+                    <div><dt>Backend and API</dt><dd>Python, Flask, Flask-CORS, Flask-Compress</dd></div>
+                    <div><dt>Spatial processing</dt><dd>GeoPandas, NumPy, SciPy, Rasterio, Shapely, PyProj</dd></div>
+                    <div><dt>Statistical analysis</dt><dd>Statsmodels, ordinary least squares, ArcGIS Pro validation</dd></div>
+                    <div><dt>Deployment and storage</dt><dd>Docker, AWS App Runner, Amazon S3, GitHub Pages</dd></div>
+                    <div><dt>Data and outputs</dt><dd>GeoJSON, PNG raster, JSON statistics, CSV residuals and HTML report</dd></div>
+                </dl>
+            </section>
+            <section class="analysis-section">
+                <p class="eyebrow">05 / Reproducibility</p>
+                <h2>Analysis reports and API access</h2>
+                <p>The application exposes endpoints for tract data, IDW raster and metadata, regression results, health checks and ZIP reports. Parameters include the distance decay exponent, raster cell size and number of nearest wells.</p>
+                <p>The downloadable report includes an HTML summary, regression JSON, residual CSV and scatter plot PNG.</p>
+                <div class="analysis-links">
+                    <a class="cta" href="https://chadlanoway.github.io/nitrate-cancer-spatial-analysis/" target="_blank" rel="noopener">Launch application ↗</a>
+                    <a class="analysis-secondary" href="https://github.com/chadlanoway/nitrate-cancer-spatial-analysis" target="_blank" rel="noopener">Explore the repository ↗</a>
+                </div>
+            </section>
+        </section>
+    </main>
+    <footer>
+        Chad Lanoway · GIS / Cartography / Development
+        <a href="contact.html">Get in touch ↗</a>
+    </footer>
+</body>
+</html>

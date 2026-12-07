@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8"/>
+        <meta content="width=device-width,initial-scale=1" name="viewport"/>
+        <title>Portfolio | Chad Lanoway</title>
+        <link href="css/portfolio.css" rel="stylesheet"/>
+        <link href="css/bottle-of-rhumb.css" rel="stylesheet"/>
+        <script defer="" src="lib/portfolio.js"></script>
+    </head>
+    <body>
+        <header class="site-header">
+            <a class="brand" href="index.html"> <span>✧</span> CHAD LANOWAY</a>
+            <button aria-controls="nav" aria-expanded="false" class="menu">Menu</button>
+            <nav id="nav">
+                <a href="index.html#work">Work</a>
+                <a href="about.html">About</a>
+                <a href="resume.html">Résumé</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+        </header>
+        <main>
+            <section class="hero">
+                <div class="parallax background"></div>
+                <div aria-hidden="true" class="parallax clouds">
+                    <img alt="" src="assets/hero/clouds.webp"/>
+                </div>
+                <div class="hero-content">
+                    <p class="eyebrow">GIS / Cartography / Development</p>
+                    <h1>I like maps.<br/><em>I build them, too.</em></h1>
+                    <p>Exploring the intersection of geography, technology and design.</p>
+                    <a class="cta" href="#work">Explore my work ↓</a>
+                </div>
+                <img alt="" class="parallax foreground" src="assets/hero/foreground.webp"/>
+                <div class="hero-fade"></div>
+            </section>
+            <section class="work" id="work">
+                <p class="eyebrow">01 / Portfolio</p>
+                <h2>Selected work</h2>
+                <div class="projects">
+                    <article class="project">
+                        <a aria-label="View Bottle of Rhumb project" class="project-art project-art--screenshot" href="bottle-of-rhumb.html"><img alt="Bottle of Rhumb map editor displaying a nautical chart of the Oslofjord" height="1025" loading="lazy" src="assets/bottle-of-rhumb/editor.webp" width="1911"/></a>
+                        <div class="project-copy">
+                            <p class="eyebrow">Web GIS / Map publishing</p>
+                            <h3><a href="bottle-of-rhumb.html">Bottle of Rhumb ↗</a></h3>
+                            <p>Create, style and publish interactive maps with shareable previews for social media and messaging apps.</p>
+                            <small>MapLibre GL JS · React · Terra Draw</small>
+                        </div>
+                    </article>
+                    <article class="project">
+                        <a aria-label="View Offshore Fleet Tracking project" class="project-art project-art--screenshot" href="fleet-tracking.html"><img alt="FALKEN live vessel position and telemetry on a Mapbox globe" height="967" loading="lazy" src="assets/fleet-tracking/live-tracking.webp" width="1912"/></a>
+                        <div class="project-copy">
+                            <p class="eyebrow">Live tracking / Marine GIS</p>
+                            <h3><a href="fleet-tracking.html">Offshore Fleet Tracking ↗</a></h3>
+                            <p>Tracking, crew communications and onboard telemetry for 59° North Sailing, supporting five vessels over the life of the project.</p>
+                            <small>Mapbox GL JS · deck.gl · C# · AWS · Viam</small>
+                        </div>
+                    </article>
+                    <article class="project">
+                        <a class="project-art project-art--screenshot" href="nitrate-cancer.html" aria-label="View Interactive Spatial Analysis and Regression project">
+                            <img src="assets/nitrate-cancer/nitrate-interpolation.webp" alt="Interpolated nitrate concentrations across Wisconsin with interactive regression controls" width="1431" height="1006" loading="lazy">
+                        </a>
+                        <div class="project-copy">
+                            <p class="eyebrow">Spatial modeling / Statistical analysis</p>
+                            <h3><a href="nitrate-cancer.html">Interactive Spatial Analysis &amp; Regression ↗</a></h3>
+                            <p>On-demand groundwater nitrate interpolation, census tract aggregation and regression analysis in an interactive web GIS application.</p>
+                            <small>Python · Flask · MapLibre GL JS · IDW · OLS · AWS</small>
+                        </div>
+                    </article>
+                    <article class="project">
+                        <a class="project-art project-art--screenshot" href="zoo.html" aria-label="View Henry Vilas Zoo project">
+                            <img src="assets/zoo/custom-basemap.webp" alt="Custom Henry Vilas Zoo vector basemap with 3D buildings, exhibit labels and visitor controls" width="1912" height="1020" loading="lazy">
+                        </a>
+                        <div class="project-copy">
+                            <p class="eyebrow">Mobile GIS / Routing</p>
+                            <h3><a href="zoo.html">Henry Vilas Zoo ↗</a></h3>
+                            <p>A mobile-friendly visitor map with a custom vector basemap, drive-and-walk routing, animal and amenity finders, and geotagged photo uploads.</p>
+                            <small>ArcGIS Pro · MapLibre GL JS · TileServer GL · AWS · OpenRouteService</small>
+                        </div>
+                    </article>
+                    <article class="project">
+                        <a class="project-art project-art--screenshot" href="feathered-friends.html" aria-label="View Feathered Friends project">
+                            <img src="assets/feathered-friends/homepage.webp" alt="Feathered Friends public website with a rainforest backdrop and flying macaws" width="1882" height="1017" loading="lazy">
+                        </a>
+                        <div class="project-copy">
+                            <p class="eyebrow">Full-stack development</p>
+                            <h3><a href="feathered-friends.html">Feathered Friends — Website &amp; Management Console ↗</a></h3>
+                            <p>A responsive nonprofit website and custom management console for mobile bird publishing, online forms and sanctuary news.</p>
+                            <small>Vite · API Gateway · Lambda · DynamoDB · S3 · Cognito</small>
+                        </div>
+                    </article>
+                </div>
+                <p class="eyebrow archive-label">02 / Map gallery</p>
+                <h2>Cartographic archive</h2>
+                <div class="gallery">
+                    <article class="legacy">
+                        <a href="https://storymaps.arcgis.com/stories/654ed542da044e748e36f81b84df9cbc"><img alt="ESRI Bivariate Storymap" src="assets/poverty.jpg"/><h3>ESRI Bivariate Storymap ↗</h3></a>
+                    </article>
+                    <article class="legacy">
+                        <a href="catalonia.html"><img alt="Catalonian Self-Employment by County" src="assets/Catalonia.jpg"/><h3>Catalonian Self-Employment by County ↗</h3></a>
+                    </article>
+                    <article class="legacy">
+                        <a href="isbjorn.html"><img alt="Isbjorn" src="assets/isbjorn.png"/><h3>Isbjorn ↗</h3></a>
+                    </article>
+                </div>
+            </section>
+        </main>
+        <footer>
+            Chad Lanoway · GIS / Cartography / Development
+            <a href="contact.html">Get in touch ↗</a>
+        </footer>
+    </body>
+</html>

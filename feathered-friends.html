@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Feathered Friends | Chad Lanoway</title>
+    <link rel="stylesheet" href="css/portfolio.css">
+    <link rel="stylesheet" href="css/feathered-friends.css">
+    <script defer src="lib/portfolio.js"></script>
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="index.html"><span>✧</span> CHAD LANOWAY</a>
+        <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+        <nav id="nav">
+            <a href="index.html#work">Work</a>
+            <a href="about.html">About</a>
+            <a href="resume.html">Résumé</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+    <main>
+        <article class="detail ff-detail">
+            <a href="index.html#work">← Selected work</a>
+            <p class="eyebrow">Full-stack development / Serverless architecture / Nonprofit operations</p>
+            <h1>Feathered Friends</h1>
+            <p class="ff-subtitle">A public website and custom management console for a parrot sanctuary and rescue.</p>
+            <p class="tech">Vite · JavaScript · AWS Lambda · API Gateway · DynamoDB · S3 · Cognito</p>
+            <div class="ff-links">
+                <a class="cta" href="https://feathered-friends.com/" target="_blank" rel="noopener">Visit website ↗</a>
+            </div>
+            <figure class="ff-hero">
+                <img src="assets/feathered-friends/homepage.webp" alt="Feathered Friends homepage with layered rainforest scenery, macaws and sanctuary mission statement" width="1882" height="1017">
+                <figcaption>The public website combines a layered parallax hero, responsive navigation and information about the sanctuary's services.</figcaption>
+            </figure>
+
+            <section class="ff-section">
+                <p class="eyebrow">01 / Project overview</p>
+                <h2>A website that volunteers can maintain</h2>
+                <p>I developed a responsive website and a separate management console for Feathered Friends Sanctuary &amp; Rescue. The project connects public-facing information about adoption, volunteering, boarding and surrendering with cloud-based tools that help the organization manage its birds and content.</p>
+                <p>The goal was not just to improve the visual design, but to make routine updates easier for the people caring for the birds. Volunteers can add profiles and photographs directly from a mobile device without needing to edit HTML or redeploy the website.</p>
+            </section>
+
+            <section class="ff-section">
+                <p class="eyebrow">02 / Management console</p>
+                <h2>Putting content management in the hands of volunteers</h2>
+                <p>The authenticated console provides a dedicated interface for adding and editing bird profiles, organizing birds by category and controlling which profiles appear on the public website. Administrators can sign in through Amazon Cognito using invited accounts rather than public self-registration.</p>
+                <figure>
+                    <img src="assets/feathered-friends/management-console.webp" alt="Management console listing bird profiles, species, publication status and edit controls, with 45 bird records shown" width="1872" height="1016" loading="lazy">
+                    <figcaption>The bird management interface shows 45 records at the time of capture, along with publication status, editing controls and navigation to other management areas.</figcaption>
+                </figure>
+                <div class="ff-grid">
+                    <div>
+                        <h3>Mobile profile creation</h3>
+                        <p>Add birds and upload photographs from a phone while working at the sanctuary.</p>
+                    </div>
+                    <div>
+                        <h3>Publication control</h3>
+                        <p>Manage profile details and decide which birds are visible to visitors on the public site.</p>
+                    </div>
+                    <div>
+                        <h3>Content updates</h3>
+                        <p>Publish sanctuary news through the blog workflow rather than manually updating website pages.</p>
+                    </div>
+                    <div>
+                        <h3>Authenticated access</h3>
+                        <p>Separate public read operations from protected administrative operations using Cognito and API Gateway.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="ff-section">
+                <p class="eyebrow">03 / Mobile publishing workflow</p>
+                <h2>From a phone photograph to a public bird profile</h2>
+                <p>One of the most useful features has been the ability to add birds directly from mobile devices. The backend stores uploaded photographs in Amazon S3 and uses a Python Lambda image processor with Pillow and pillow-heif to support mobile image formats and generate optimized WebP images and thumbnails. Profile metadata and image references are stored in DynamoDB, while CloudFront delivers images to the public website.</p>
+                <div class="ff-flow">
+                    <div>
+                        <span>01 / Create</span>
+                        <strong>Mobile console</strong>
+                        <small>Enter bird details and upload a photo</small>
+                    </div>
+                    <div>
+                        <span>02 / Process</span>
+                        <strong>S3 + Lambda</strong>
+                        <small>Generate main and thumbnail WebP images</small>
+                    </div>
+                    <div>
+                        <span>03 / Manage</span>
+                        <strong>DynamoDB</strong>
+                        <small>Store metadata and publication status</small>
+                    </div>
+                    <div>
+                        <span>04 / Display</span>
+                        <strong>Public website</strong>
+                        <small>Retrieve published profiles and serve images via CloudFront</small>
+                    </div>
+                </div>
+                <p>By separating content from the static website, new profiles can be made available without a code change. This makes the system particularly helpful for volunteers working directly with birds.</p>
+            </section>
+
+            <section class="ff-section">
+                <p class="eyebrow">04 / Public website and forms</p>
+                <h2>Connecting visitors with sanctuary services</h2>
+                <p>The public website includes adoption listings, individual bird profiles, volunteering information, boarding and surrender resources, FAQs and sanctuary news. A consistent visual identity connects these pages, with responsive layouts for phones and desktop browsers.</p>
+                <p>Online forms help collect structured information for sanctuary operations. Boarding and surrender submissions use a shared API and DynamoDB storage pattern, providing a foundation for managing submissions in the protected console.</p>
+                <figure>
+                    <img src="assets/feathered-friends/boarding-form.webp" alt="Public boarding page showing care and scheduling information and a structured bird information form" width="1877" height="1030" loading="lazy">
+                    <figcaption>The boarding form collects structured bird and care information through a consistent public-facing interface.</figcaption>
+                </figure>
+            </section>
+
+            <section class="ff-section">
+                <p class="eyebrow">05 / Cloud architecture</p>
+                <h2>A static frontend with a serverless backend</h2>
+                <p>The Vite frontend is hosted on GitHub Pages. Amazon API Gateway and AWS Lambda handle dynamic content, administrative requests and form processing, while Cognito protects administrative access. DynamoDB stores application records and S3 provides image storage.</p>
+                <div class="ff-grid">
+                    <div>
+                        <h3>Public content</h3>
+                        <p>Browser → API Gateway → Lambda → DynamoDB. Published bird profiles and blog content are loaded dynamically.</p>
+                    </div>
+                    <div>
+                        <h3>Administration</h3>
+                        <p>Management console → Cognito authentication → protected API routes → Lambda and DynamoDB.</p>
+                    </div>
+                    <div>
+                        <h3>Image pipeline</h3>
+                        <p>S3 uploads → Python Lambda image processing → optimized WebP assets → CloudFront delivery.</p>
+                    </div>
+                    <div>
+                        <h3>Data access</h3>
+                        <p>DynamoDB secondary indexes support published listings by category and individual bird profiles by readable URL slug.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="ff-section">
+                <p class="eyebrow">06 / Technology stack</p>
+                <h2>Tools and technologies</h2>
+                <dl class="ff-stack">
+                    <div>
+                        <dt>Frontend and design</dt>
+                        <dd>Vite, HTML, CSS, JavaScript, responsive layouts, layered parallax</dd>
+                    </div>
+                    <div>
+                        <dt>API and backend</dt>
+                        <dd>Amazon API Gateway, AWS Lambda, REST-style APIs</dd>
+                    </div>
+                    <div>
+                        <dt>Authentication</dt>
+                        <dd>Amazon Cognito, invited administrator accounts, protected API routes</dd>
+                    </div>
+                    <div>
+                        <dt>Database</dt>
+                        <dd>Amazon DynamoDB, global secondary indexes, publication status and structured form records</dd>
+                    </div>
+                    <div>
+                        <dt>Image processing and delivery</dt>
+                        <dd>Amazon S3, Python, Pillow, pillow-heif, WebP, CloudFront</dd>
+                    </div>
+                    <div>
+                        <dt>Hosting and analytics</dt>
+                        <dd>GitHub Pages, GitHub, Google Analytics 4</dd>
+                    </div>
+                </dl>
+            </section>
+
+            <section class="ff-section">
+                <p class="eyebrow">07 / Outcome</p>
+                <h2>Less website maintenance, more time for the birds</h2>
+                <p>The mobile bird management workflow has been especially helpful in day-to-day sanctuary operations. It gives volunteers a practical way to keep the website current from the sanctuary itself, and reduces reliance on a developer for routine profile changes.</p>
+                <a class="cta" href="https://feathered-friends.com/" target="_blank" rel="noopener">Explore the public website ↗</a>
+            </section>
+        </article>
+    </main>
+    <footer>
+        Chad Lanoway · GIS / Cartography / Development
+        <a href="contact.html">Get in touch ↗</a>
+    </footer>
+</body>
+</html>

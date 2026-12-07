@@ -1,0 +1,161 @@
+/* Styles specific to the Feathered Friends project page. */
+.ff-detail {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.ff-detail h1 {
+    margin-bottom: 12px;
+}
+
+.ff-subtitle {
+    max-width: 800px;
+    font-size: clamp(1.15rem, 2.3vw, 1.7rem);
+    line-height: 1.4;
+    margin: 0 0 15px;
+}
+
+.ff-links {
+    margin-top: 24px;
+}
+
+.ff-links .cta {
+    margin-top: 0;
+}
+
+.ff-detail figure {
+    margin: 28px 0 0;
+    min-width: 0;
+}
+
+.ff-detail figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid #d6b77c44;
+}
+
+.ff-detail figcaption {
+    color: #c6d0c8;
+    font-size: .88rem;
+    margin-top: 10px;
+}
+
+.ff-hero {
+    max-width: 1050px;
+}
+
+.ff-section {
+    margin-top: 55px;
+    border-top: 1px solid #d6b77c44;
+    padding-top: 30px;
+}
+
+.ff-section .eyebrow {
+    margin: 0 0 10px;
+}
+
+.ff-section h2 {
+    font: clamp(1.8rem, 3.5vw, 2.8rem)/1.15 Georgia, serif;
+    margin: 0 0 20px;
+}
+
+.ff-section > p:not(.eyebrow) {
+    max-width: 82ch;
+}
+
+.ff-grid,
+.ff-flow {
+    display: grid;
+    gap: 16px;
+    margin: 24px 0;
+}
+
+.ff-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.ff-flow {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.ff-grid > div,
+.ff-flow > div {
+    min-width: 0;
+    border: 1px solid #d6b77c44;
+    background: #29454155;
+    padding: 18px;
+}
+
+.ff-grid h3 {
+    font-size: 1.05rem;
+    margin: 0 0 8px;
+    color: #d6b77c;
+}
+
+.ff-grid p {
+    margin: 0;
+}
+
+.ff-flow span {
+    display: block;
+    color: #d6b77c;
+    font-size: .75rem;
+    text-transform: uppercase;
+    letter-spacing: .1em;
+    margin-bottom: 6px;
+}
+
+.ff-flow strong,
+.ff-flow small {
+    display: block;
+}
+
+.ff-flow small {
+    color: #c6d0c8;
+    margin-top: 6px;
+}
+
+.ff-stack {
+    margin: 24px 0;
+    border-top: 1px solid #d6b77c44;
+}
+
+.ff-stack > div {
+    display: grid;
+    grid-template-columns: minmax(150px, 1fr) minmax(0, 2fr);
+    gap: 16px;
+    padding: 14px 0;
+    border-bottom: 1px solid #d6b77c44;
+}
+
+.ff-stack dt {
+    color: #d6b77c;
+    font-weight: 700;
+}
+
+.ff-stack dd {
+    margin: 0;
+}
+
+@media (max-width: 900px) {
+    .ff-flow {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 700px) {
+    .ff-detail {
+        padding: 115px 6vw 65px;
+    }
+
+    .ff-grid,
+    .ff-flow,
+    .ff-stack > div {
+        grid-template-columns: 1fr;
+    }
+
+    .ff-stack > div {
+        gap: 4px;
+    }
+}

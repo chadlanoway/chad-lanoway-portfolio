@@ -1,0 +1,197 @@
+.zoo-detail {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.zoo-detail h1 {
+    margin-bottom: 12px;
+}
+
+.zoo-subtitle {
+    max-width: 800px;
+    font-size: clamp(1.15rem, 2.3vw, 1.7rem);
+    line-height: 1.4;
+    margin: 0 0 15px;
+}
+
+.zoo-links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px 24px;
+    margin-top: 24px;
+}
+
+.zoo-links .cta {
+    margin-top: 0;
+}
+
+.zoo-secondary {
+    color: #d6b77c;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.zoo-course {
+    color: #c6d0c8;
+    font-size: .88rem;
+    margin: 20px 0;
+}
+
+.zoo-detail figure {
+    margin: 28px 0 0;
+    min-width: 0;
+}
+
+.zoo-detail figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid #d6b77c44;
+}
+
+.zoo-detail figcaption {
+    color: #c6d0c8;
+    font-size: .88rem;
+    margin-top: 10px;
+}
+
+.zoo-hero {
+    max-width: 1050px;
+}
+
+.zoo-section {
+    margin-top: 55px;
+    border-top: 1px solid #d6b77c44;
+    padding-top: 30px;
+}
+
+.zoo-section .eyebrow {
+    margin: 0 0 10px;
+}
+
+.zoo-section h2 {
+    font: clamp(1.8rem, 3.5vw, 2.8rem)/1.15 Georgia, serif;
+    margin: 0 0 20px;
+}
+
+.zoo-section > p:not(.eyebrow) {
+    max-width: 82ch;
+}
+
+.zoo-grid,
+.zoo-flow,
+.zoo-metrics {
+    display: grid;
+    gap: 16px;
+    margin: 24px 0;
+}
+
+.zoo-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.zoo-flow,
+.zoo-metrics {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.zoo-grid > div,
+.zoo-flow > div,
+.zoo-metrics > div {
+    min-width: 0;
+    border: 1px solid #d6b77c44;
+    background: #29454155;
+    padding: 18px;
+}
+
+.zoo-grid h3 {
+    font-size: 1.05rem;
+    margin: 0 0 8px;
+    color: #d6b77c;
+}
+
+.zoo-grid p {
+    margin: 0;
+}
+
+.zoo-flow span,
+.zoo-metrics span {
+    display: block;
+    color: #d6b77c;
+    font-size: .75rem;
+    text-transform: uppercase;
+    letter-spacing: .1em;
+    margin-bottom: 6px;
+}
+
+.zoo-flow strong,
+.zoo-flow small,
+.zoo-metrics strong {
+    display: block;
+}
+
+.zoo-flow small {
+    color: #c6d0c8;
+    margin-top: 6px;
+}
+
+.zoo-metrics strong {
+    font-size: clamp(1.2rem, 2.3vw, 1.8rem);
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+}
+
+.zoo-stack {
+    margin: 24px 0;
+    border-top: 1px solid #d6b77c44;
+}
+
+.zoo-stack > div {
+    display: grid;
+    grid-template-columns: minmax(150px, 1fr) minmax(0, 2fr);
+    gap: 16px;
+    padding: 14px 0;
+    border-bottom: 1px solid #d6b77c44;
+}
+
+.zoo-stack dt {
+    color: #d6b77c;
+    font-weight: 700;
+}
+
+.zoo-stack dd {
+    margin: 0;
+}
+
+@media (max-width: 900px) {
+    .zoo-flow,
+    .zoo-metrics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 700px) {
+    .zoo-detail {
+        padding: 115px 6vw 65px;
+    }
+
+    .zoo-grid,
+    .zoo-stack > div {
+        grid-template-columns: 1fr;
+    }
+
+    .zoo-stack > div {
+        gap: 4px;
+    }
+}
+
+.zoo-detail .zoo-route-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@media (max-width: 700px) {
+    .zoo-detail .zoo-route-grid {
+        grid-template-columns: 1fr;
+    }
+}

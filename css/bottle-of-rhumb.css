@@ -1,0 +1,29 @@
+/* Bottle of Rhumb project only; shared portfolio styles remain unchanged. */
+.project-art--screenshot { padding: 0; }
+.project-art--screenshot img { opacity: 1; object-fit: contain; transition: transform .25s ease; }
+.project-art--screenshot:hover img { transform: scale(1.025); }
+.rhumb-detail { max-width: 1400px; margin: 0 auto; }
+.rhumb-detail h1 { margin-bottom: 12px; }
+.rhumb-subtitle { font-size: clamp(1.15rem, 2.3vw, 1.7rem); line-height: 1.4; max-width: 800px; margin: 0 0 15px; }
+.rhumb-back:hover { color: #d6b77c; }
+.rhumb-detail figure { margin: 0; min-width: 0; }
+.rhumb-detail img { display: block; width: 100%; height: auto; border: 1px solid #d6b77c44; }
+.rhumb-detail figcaption { color: #c6d0c8; font-size: .88rem; margin-top: 10px; }
+.rhumb-detail .rhumb-hero-image { margin: 32px 0 0; }
+.rhumb-section { margin-top: 55px; border-top: 1px solid #d6b77c44; padding-top: 30px; }
+.rhumb-section .eyebrow { margin: 0 0 10px; }
+.rhumb-section h2 { font: clamp(1.8rem, 3.5vw, 2.8rem)/1.15 Georgia, serif; margin: 0 0 20px; }
+.rhumb-section > p:not(.eyebrow) { max-width: 78ch; }
+.rhumb-features { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.rhumb-features > div { border: 1px solid #d6b77c44; padding: 18px 22px; background: #29454155; }
+.rhumb-features h3 { font-size: 1.05rem; margin: 0 0 6px; color: #d6b77c; }
+.rhumb-features p { margin: 0; }
+.rhumb-workflow { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); align-items: start; gap: 24px; margin-top: 26px; }
+.rhumb-workflow figcaption strong { color: #f4f1e8; }
+.rhumb-resources .cta { margin-top: 0; }
+@media (max-width: 700px) {
+  .rhumb-detail { padding: 115px 6vw 65px; }
+  .rhumb-features, .rhumb-workflow { grid-template-columns: 1fr; }
+  .rhumb-workflow figure:last-child { max-width: 440px; }
+}
+@media (prefers-reduced-motion: reduce) { .project-art--screenshot img { transition: none; } }
