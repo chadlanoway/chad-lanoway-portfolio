@@ -1,0 +1,118 @@
+.about-page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.about-page main {
+    flex: 1;
+}
+
+.about-page .site-header a[aria-current="page"] {
+    color: #d6b77c;
+}
+
+.about-detail {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    min-height: auto;
+}
+
+.about-back {
+    color: #d6b77c;
+    font-size: 0.9rem;
+}
+
+.about-back:hover {
+    text-decoration: underline;
+}
+
+.about-detail h1 {
+    margin-bottom: 32px;
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr);
+    gap: clamp(28px, 5vw, 72px);
+    align-items: center;
+}
+
+.about-art {
+    display: grid;
+    justify-items: center;
+    gap: 24px;
+    padding: 32px 20px;
+    border: 1px solid #d6b77c44;
+    background: #d6b77c08;
+}
+
+.about-art img {
+    display: block;
+    width: 100%;
+    max-width: 280px;
+    max-height: 300px;
+    object-fit: contain;
+    filter: invert(82%) sepia(28%) saturate(599%) hue-rotate(349deg) brightness(93%) contrast(90%);
+}
+
+.about-art span {
+    color: #d6b77c;
+    text-align: center;
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.about-copy {
+    font-size: 1.05rem;
+    line-height: 1.8;
+}
+
+.about-copy p {
+    margin: 0 0 20px;
+}
+
+.about-copy .about-lead {
+    font: clamp(1.5rem, 3vw, 2.3rem)/1.35 Georgia, serif;
+}
+
+.about-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px 24px;
+    margin-top: 28px;
+}
+
+.about-actions .cta {
+    margin-top: 0;
+}
+
+.about-secondary {
+    color: #d6b77c;
+    font-weight: 600;
+}
+
+.about-secondary:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 700px) {
+    .about-detail {
+        padding: 120px 6vw 65px;
+    }
+
+    .about-detail .eyebrow {
+        margin-top: 36px;
+    }
+
+    .about-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .about-art img {
+        max-width: 180px;
+    }
+}

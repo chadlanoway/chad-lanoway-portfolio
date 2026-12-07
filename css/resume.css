@@ -1,0 +1,103 @@
+.resume-page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.resume-page main {
+    flex: 1;
+}
+
+.resume-page .site-header a[aria-current="page"] {
+    color: #d6b77c;
+}
+
+.resume-detail {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    min-height: auto;
+}
+
+.resume-back {
+    color: #d6b77c;
+    font-size: 0.9rem;
+}
+
+.resume-back:hover {
+    text-decoration: underline;
+}
+
+.resume-detail h1 {
+    margin-bottom: 32px;
+}
+
+.resume-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px 24px;
+    margin-bottom: 24px;
+}
+
+.resume-toolbar p {
+    margin: 0;
+}
+
+.resume-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+}
+
+.resume-actions .cta {
+    margin-top: 0;
+}
+
+.resume-secondary {
+    color: #d6b77c;
+    font-weight: 600;
+}
+
+.resume-secondary:hover,
+.resume-note a:hover {
+    text-decoration: underline;
+}
+
+.resume-viewer {
+    border: 1px solid #d6b77c44;
+    background: #f4f1e8;
+}
+
+.resume-viewer iframe {
+    display: block;
+    width: 100%;
+    height: clamp(540px, 85vh, 1100px);
+    border: 0;
+}
+
+.resume-note {
+    font-size: 0.85rem;
+    margin-top: 16px;
+}
+
+.resume-note a {
+    color: #d6b77c;
+}
+
+@media (max-width: 700px) {
+    .resume-detail {
+        padding: 120px 6vw 65px;
+    }
+
+    .resume-detail .eyebrow {
+        margin-top: 36px;
+    }
+
+    .resume-viewer iframe {
+        height: 70vh;
+        min-height: 420px;
+    }
+}
