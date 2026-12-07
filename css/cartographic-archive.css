@@ -1,0 +1,136 @@
+/* Shared case-study styling for the cartographic archive. */
+.archive-detail {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.archive-detail h1 {
+    max-width: 1050px;
+    margin-bottom: 16px;
+}
+
+.archive-back,
+.archive-map figcaption a,
+.archive-sources a {
+    color: #d6b77c;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.archive-subtitle {
+    max-width: 850px;
+    font-size: clamp(1.15rem, 2.3vw, 1.65rem);
+    line-height: 1.4;
+}
+
+.archive-map {
+    margin: 35px 0 0;
+}
+
+.archive-map a:first-child {
+    display: block;
+}
+
+.archive-map img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid #d6b77c44;
+}
+
+.archive-map figcaption {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    margin-top: 10px;
+    color: #c6d0c8;
+    font-size: .88rem;
+}
+
+.archive-section {
+    margin-top: 48px;
+    padding-top: 26px;
+    border-top: 1px solid #d6b77c44;
+}
+
+.archive-section h2 {
+    font: clamp(1.8rem, 3.5vw, 2.8rem)/1.15 Georgia, serif;
+    margin: 0 0 20px;
+}
+
+.archive-section > p {
+    max-width: 85ch;
+}
+
+.archive-flow,
+.archive-tools {
+    display: grid;
+    gap: 14px;
+    margin: 24px 0;
+}
+
+.archive-flow {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.archive-tools {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.archive-flow > div,
+.archive-tools > div {
+    background: #ffffff05;
+    border: 1px solid #d6b77c44;
+    padding: 18px;
+    min-width: 0;
+}
+
+.archive-flow span,
+.archive-tools dt {
+    display: block;
+    color: #d6b77c;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.archive-flow p,
+.archive-tools dd {
+    margin: 6px 0 0;
+    font-size: .95rem;
+}
+
+.archive-note {
+    color: #c6d0c8;
+    font-size: .9rem;
+}
+
+.archive-sources {
+    padding-left: 1.3rem;
+    max-width: 90ch;
+}
+
+.archive-sources li {
+    margin-bottom: 10px;
+}
+
+@media (max-width: 850px) {
+    .archive-flow {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .archive-detail {
+        padding: 125px 5vw 60px;
+    }
+
+    .archive-flow,
+    .archive-tools {
+        grid-template-columns: 1fr;
+    }
+
+    .archive-detail .eyebrow {
+        margin-top: 35px;
+    }
+}
