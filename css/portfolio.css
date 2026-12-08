@@ -248,7 +248,7 @@ a:focus-visible,button:focus-visible {
 
 .gallery {
     display: grid;
-    grid-template-columns: repeat(3,1fr);
+    grid-template-columns: repeat(4,minmax(0,1fr));
     gap: 22px;
 }
 
@@ -343,5 +343,52 @@ footer {
     .parallax,.hero-content,.clouds img {
         transform: none !important;
         animation: none !important;
+    }
+}
+
+/* Cartographic archive and Falken passage page */
+.passage-art img {
+    object-fit: contain;
+    background: #142824;
+    border: 1px solid #d6b77c33;
+}
+
+.archive-caption {
+    font-size: .78rem;
+    color: #d6b77c;
+    margin: -4px 0 0;
+}
+
+.passage-detail {
+    max-width: 1400px;
+}
+
+.passage-detail h1 {
+    max-width: 1000px;
+}
+
+.passage-detail>p:not(.eyebrow) {
+    max-width: 850px;
+}
+
+.passage-figure {
+    margin: 32px 0;
+}
+
+.passage-figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.passage-figure figcaption {
+    font-size: .85rem;
+    color: #d6b77c;
+    margin-top: 12px;
+}
+
+@media (min-width:701px) and (max-width:1050px) {
+    .gallery {
+        grid-template-columns: repeat(2,minmax(0,1fr));
     }
 }
